@@ -15,6 +15,19 @@ const TestSchema = z.object({
 });
 
 describe("resolveProviderConfig & pricing", () => {
+  it("defaults to gemini-3.8-flash, honors GEMINI_MODEL, and ignores an empty override", () => {
+    const key = { GEMINI_API_KEY: "gem-test" };
+    assert.equal(resolveProviderConfig({ env: key }).model, "gemini-3.8-flash");
+    assert.equal(
+      resolveProviderConfig({ env: { ...key, GEMINI_MODEL: "gemini-x" } }).model,
+      "gemini-x",
+    );
+    assert.equal(
+      resolveProviderConfig({ env: { ...key, GEMINI_MODEL: "  " } }).model,
+      "gemini-3.8-flash",
+    );
+  });
+
   it("selects offline when no keys exist, Gemini by default when GEMINI_API_KEY is set, and OpenAI as fallback", () => {
     assert.equal(resolveProviderConfig({ env: {} }).provider, "offline");
     assert.equal(

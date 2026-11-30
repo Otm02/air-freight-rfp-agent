@@ -1,12 +1,12 @@
 # Engineering Review (`docs/REVIEW.md`)
 
-**Reviewer Role:** Senior Engineer (Oliver Wyman Data & Analytics Practice)
-**Scope:** Full-repo line-by-line audit against the recruiter brief, architecture/code review, and clean-room fresh clone run following `README.md`.
+**Review Type:** Self-review from a senior-engineer perspective
+**Scope:** Full-repo line-by-line audit against the project brief, architecture/code review, and clean-room fresh clone run following `README.md`.
 **Baseline Commit Reviewed:** `ef56505` (`master`)
 
 ---
 
-## 1. Recruiter Brief Compliance Audit
+## 1. Project Brief Compliance Audit
 
 | Brief Requirement | Where in App | Where in README | Status & Gaps Found |
 | :--- | :--- | :--- | :--- |

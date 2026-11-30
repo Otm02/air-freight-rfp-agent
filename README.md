@@ -34,7 +34,7 @@ Open [http://localhost:3000](http://localhost:3000) to inspect the pre-seeded sh
 
 ### 2. Live LLM Mode and Optional SMTP
 
-Copy the environment template and set `GEMINI_API_KEY` (default: `gemini-2.5-flash`) or `OPENAI_API_KEY` (`gpt-4o-mini` fallback):
+Copy the environment template and set `GEMINI_API_KEY` (default: `gemini-3.8-flash`) or `OPENAI_API_KEY` (`gpt-4o-mini` fallback):
 
 ```bash
 cp .env.example .env.local
@@ -44,6 +44,7 @@ npm run dev
 
 Optional `.env.local` settings:
 - `LLM_PROVIDER=auto | gemini | openai | offline` (or toggle per session from the header mode pill)
+- `GEMINI_MODEL`, `OPENAI_MODEL` (override the default model; `gemini-2.5-flash` is no longer available to new API keys)
 - `LLM_MAX_RPM=30` (sliding 60-second rate cap on live LLM calls)
 - `LLM_MAX_COST_USD_PER_RUN=0.50` (cumulative USD spend guardrail per client instance)
 - `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` (when unset, **Approve & Send** writes the email directly to the in-app outbox)
@@ -169,12 +170,12 @@ Measured across **5 batches / 40 lane-quote instances** against hidden determini
 
 - Modeling decisions and edge-case rules: [`docs/ASSUMPTIONS.md`](docs/ASSUMPTIONS.md)
 - Architecture, schema, and pricing formula: [`docs/DESIGN.md`](docs/DESIGN.md)
-- Pre-interview engineering review and fixes: [`docs/REVIEW.md`](docs/REVIEW.md)
+- Engineering self-review and fixes: [`docs/REVIEW.md`](docs/REVIEW.md)
 - CI checks (`.github/workflows/ci.yml`):
   - `npm run check:secrets`: scans tracked files and full git history for leaked `.env*` files, API keys, and PEM keys
   - `npm run lint`: ESLint (`eslint-config-next/core-web-vitals` + `typescript`)
   - `npm run typecheck`: `tsc --noEmit`
-  - `npm test`: `tsx --test "tests/**/*.test.ts"` running `64` tests across `17` suites covering domain parity, all agents, rate/cost caps, orchestrator state machine, and all 8 required edge cases (the Python `openpyxl` reference parity subtest runs automatically when `openpyxl` is installed and skips cleanly on JS-only environments)
+  - `npm test`: `tsx --test "tests/**/*.test.ts"` running `67` tests across `18` suites covering domain parity, all agents, rate/cost caps, orchestrator state machine, and all 8 required edge cases (the Python `openpyxl` reference parity subtest runs automatically when `openpyxl` is installed and skips cleanly on JS-only environments)
   - `npm run eval`: offline intake + pricing evaluations
   - `npm run e2e`: Playwright Chromium test (`e2e/demo-rfp.spec.ts`) uploading `tests/fixtures/demo_upload_rfp.xlsx` and completing the full flow to `WON` and `.ics` download
 
