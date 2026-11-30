@@ -139,7 +139,7 @@ stateDiagram-v2
 6. **Deal Agent and Kickoff `.ics` (`src/agents/deal.ts`, `src/deal/ics.ts`, `src/deal/mock-customer.ts`):**
    Classifies customer replies into `ACCEPT_ALL`, `ACCEPT_PARTIAL`, `REJECT`, `QUESTION`, or `UNCLEAR`. Offline mode detects empty bodies and French-language cues (`isLikelyFrenchText`) and fails closed into `UNCLEAR` (`CUSTOMER_REPLY_REVIEW`) instead of risking a false booking; Live LLM mode carries bilingual instructions. Acceptance books `proposals` (`ACCEPTED`) + `proposal_lanes` + `meetings` scheduled at next business day `10:00 America/New_York` exported via `GET /api/rfps/[id]/kickoff.ics`.
 7. **LLM Gateway and Guardrails (`src/llm/provider.ts`, `src/llm/types.ts`, `src/llm/pricing.ts`):**
-   Supports Gemini (`gemini-2.5-flash`), OpenAI (`gpt-4o-mini`), and Offline rule execution with a 30s timeout, 1 automatic retry on `INVALID_JSON` or `SCHEMA_VALIDATION`, sliding `LLM_MAX_RPM` (default `30`), cumulative `LLM_MAX_COST_USD_PER_RUN` (default `$0.50`), and full `agent_events` telemetry.
+   Supports Gemini (`gemini-3.8-flash`, overridable via `GEMINI_MODEL`), OpenAI (`gpt-4o-mini`), and Offline rule execution with a 30s timeout, 1 automatic retry on `INVALID_JSON` or `SCHEMA_VALIDATION`, sliding `LLM_MAX_RPM` (default `30`), cumulative `LLM_MAX_COST_USD_PER_RUN` (default `$0.50`), and full `agent_events` telemetry.
 
 ---
 

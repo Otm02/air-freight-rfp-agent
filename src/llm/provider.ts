@@ -25,7 +25,8 @@ import type {
   StructuredTransportResponse,
 } from "./types";
 
-const DEFAULT_GEMINI_MODEL = "gemini-2.5-flash";
+// gemini-2.5-flash is closed to new API keys; override with GEMINI_MODEL.
+const DEFAULT_GEMINI_MODEL = "gemini-3.8-flash";
 const DEFAULT_OPENAI_MODEL = "gpt-4o-mini";
 const DEFAULT_OFFLINE_MODEL = "offline-rule-v1";
 const DEFAULT_TIMEOUT_MS = 30_000;
@@ -151,7 +152,7 @@ export function resolveProviderConfig(
     }
     return {
       provider: "gemini",
-      model: options?.model ?? env.GEMINI_MODEL?.trim() ?? DEFAULT_GEMINI_MODEL,
+      model: options?.model ?? (env.GEMINI_MODEL?.trim() || DEFAULT_GEMINI_MODEL),
       apiKey: geminiKey,
     };
   }
@@ -164,7 +165,7 @@ export function resolveProviderConfig(
     }
     return {
       provider: "openai",
-      model: options?.model ?? env.OPENAI_MODEL?.trim() ?? DEFAULT_OPENAI_MODEL,
+      model: options?.model ?? (env.OPENAI_MODEL?.trim() || DEFAULT_OPENAI_MODEL),
       apiKey: openaiKey,
     };
   }
@@ -173,7 +174,7 @@ export function resolveProviderConfig(
   if (geminiKey) {
     return {
       provider: "gemini",
-      model: options?.model ?? env.GEMINI_MODEL?.trim() ?? DEFAULT_GEMINI_MODEL,
+      model: options?.model ?? (env.GEMINI_MODEL?.trim() || DEFAULT_GEMINI_MODEL),
       apiKey: geminiKey,
     };
   }
@@ -181,7 +182,7 @@ export function resolveProviderConfig(
   if (openaiKey) {
     return {
       provider: "openai",
-      model: options?.model ?? env.OPENAI_MODEL?.trim() ?? DEFAULT_OPENAI_MODEL,
+      model: options?.model ?? (env.OPENAI_MODEL?.trim() || DEFAULT_OPENAI_MODEL),
       apiKey: openaiKey,
     };
   }

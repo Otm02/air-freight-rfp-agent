@@ -34,7 +34,7 @@ Open [http://localhost:3000](http://localhost:3000) to inspect the pre-seeded sh
 
 ### 2. Live LLM Mode and Optional SMTP
 
-Copy the environment template and set `GEMINI_API_KEY` (default: `gemini-2.5-flash`) or `OPENAI_API_KEY` (`gpt-4o-mini` fallback):
+Copy the environment template and set `GEMINI_API_KEY` (default: `gemini-3.8-flash`) or `OPENAI_API_KEY` (`gpt-4o-mini` fallback):
 
 ```bash
 cp .env.example .env.local
@@ -44,6 +44,7 @@ npm run dev
 
 Optional `.env.local` settings:
 - `LLM_PROVIDER=auto | gemini | openai | offline` (or toggle per session from the header mode pill)
+- `GEMINI_MODEL`, `OPENAI_MODEL` (override the default model; `gemini-2.5-flash` is no longer available to new API keys)
 - `LLM_MAX_RPM=30` (sliding 60-second rate cap on live LLM calls)
 - `LLM_MAX_COST_USD_PER_RUN=0.50` (cumulative USD spend guardrail per client instance)
 - `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` (when unset, **Approve & Send** writes the email directly to the in-app outbox)
