@@ -170,7 +170,7 @@ Measured across **5 batches / 40 lane-quote instances** against hidden determini
 
 - Modeling decisions and edge-case rules: [`docs/ASSUMPTIONS.md`](docs/ASSUMPTIONS.md)
 - Architecture, schema, and pricing formula: [`docs/DESIGN.md`](docs/DESIGN.md)
-- Pre-interview engineering review and fixes: [`docs/REVIEW.md`](docs/REVIEW.md)
+- Engineering self-review and fixes: [`docs/REVIEW.md`](docs/REVIEW.md)
 - CI checks (`.github/workflows/ci.yml`):
   - `npm run check:secrets`: scans tracked files and full git history for leaked `.env*` files, API keys, and PEM keys
   - `npm run lint`: ESLint (`eslint-config-next/core-web-vitals` + `typescript`)
