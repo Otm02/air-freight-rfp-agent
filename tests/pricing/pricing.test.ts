@@ -400,3 +400,44 @@ describe("Pricing Agent outbound request, reply parser, and clarification flow",
     assert.equal(rows.length, 2);
   });
 });
+
+describe("Mock Pricing Team LLM polish", () => {
+  const rewriteTransport = (rewrite: (body: string) => string): StructuredTransport => ({
+    async generateStructured(req) {
+      const body = req.prompt.replace(/^Draft reply to polish:\n\n/, "");
+      return {
+        rawObject: { body: rewrite(body) },
+        usage: { inputTokens: 0, outputTokens: 0, totalTokens: 0 },
+      };
+    },
+  });
+
+  it("keeps the original reply when the rewrite merges lanes onto one line", async () => {
+    const lanes = makeSampleLanes();
+    const original = await generateMockPricingReply({ lanes });
+    const llm = new LlmClient({
+      provider: "gemini",
+      env: { GEMINI_API_KEY: "test-key" },
+      transport: rewriteTransport((body) => body.replace(/\s*\n\s*/g, " ")),
+    });
+
+    const polished = await generateMockPricingReply({ lanes, llm });
+
+    assert.equal(polished.body, original.body);
+  });
+
+  it("accepts a rewrite that keeps each lane on its own line", async () => {
+    const lanes = makeSampleLanes();
+    const original = await generateMockPricingReply({ lanes });
+    const llm = new LlmClient({
+      provider: "gemini",
+      env: { GEMINI_API_KEY: "test-key" },
+      transport: rewriteTransport((body) => body.replace(/^Hi /, "Hello ")),
+    });
+
+    const polished = await generateMockPricingReply({ lanes, llm });
+
+    assert.notEqual(polished.body, original.body);
+    assert.ok(polished.body.startsWith("Hello "));
+  });
+});

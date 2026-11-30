@@ -89,6 +89,22 @@ const LlmRewriteSchema = z.object({
   body: z.string().min(40),
 });
 
+// parsePricingReply attributes rates to lanes line by line, so a rewrite that
+// merges lanes onto one line would make every lane look ambiguous.
+function keepsOneLanePerLine(
+  body: string,
+  lanes: readonly PricingQuoteLaneInput[],
+): boolean {
+  return body.split(/\r?\n/).every(
+    (line) =>
+      lanes.filter(
+        (l) =>
+          line.includes(l.laneCode) ||
+          new RegExp(`#${l.laneId}\\b`).test(line),
+      ).length <= 1,
+  );
+}
+
 function sortServicesCanonical(services: Iterable<ServiceType>): ServiceType[] {
   const set = new Set(services);
   return SERVICE_TYPES.filter((s) => set.has(s));
@@ -299,7 +315,8 @@ export async function generateMockPricingReply(
       schema: LlmRewriteSchema,
       system:
         "You are an air cargo pricing analyst replying to an internal RFP pricing request. " +
-        "Rewrite the email body slightly for realistic conversational flow while preserving EVERY lane code, lane ID, exact price string (including currency and unit), and any missing/ambiguous remarks verbatim.",
+        "Rewrite the email body slightly for realistic conversational flow while preserving EVERY lane code, lane ID, exact price string (including currency and unit), and any missing/ambiguous remarks verbatim. " +
+        "Keep the line breaks: each lane stays on its own line or table row, and no line may mention two lanes.",
       prompt: `Draft reply to polish:\n\n${body}`,
       offlineHandler: () => ({ body }),
     });
@@ -307,7 +324,8 @@ export async function generateMockPricingReply(
     if (
       rewriteResult.ok &&
       cleanQuotedTokens.every((token) => rewriteResult.data.body.includes(token)) &&
-      lanes.every((l) => rewriteResult.data.body.includes(l.laneCode))
+      lanes.every((l) => rewriteResult.data.body.includes(l.laneCode)) &&
+      keepsOneLanePerLine(rewriteResult.data.body, lanes)
     ) {
       body = rewriteResult.data.body;
     }
