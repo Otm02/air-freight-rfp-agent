@@ -175,7 +175,7 @@ Measured across **5 batches / 40 lane-quote instances** against hidden determini
   - `npm run check:secrets`: scans tracked files and full git history for leaked `.env*` files, API keys, and PEM keys
   - `npm run lint`: ESLint (`eslint-config-next/core-web-vitals` + `typescript`)
   - `npm run typecheck`: `tsc --noEmit`
-  - `npm test`: `tsx --test "tests/**/*.test.ts"` running `64` tests across `17` suites covering domain parity, all agents, rate/cost caps, orchestrator state machine, and all 8 required edge cases (the Python `openpyxl` reference parity subtest runs automatically when `openpyxl` is installed and skips cleanly on JS-only environments)
+  - `npm test`: `tsx --test "tests/**/*.test.ts"` running `67` tests across `18` suites covering domain parity, all agents, rate/cost caps, orchestrator state machine, and all 8 required edge cases (the Python `openpyxl` reference parity subtest runs automatically when `openpyxl` is installed and skips cleanly on JS-only environments)
   - `npm run eval`: offline intake + pricing evaluations
   - `npm run e2e`: Playwright Chromium test (`e2e/demo-rfp.spec.ts`) uploading `tests/fixtures/demo_upload_rfp.xlsx` and completing the full flow to `WON` and `.ics` download
 
